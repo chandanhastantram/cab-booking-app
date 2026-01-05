@@ -1,0 +1,763 @@
+:root {
+  --white: #FFFFFF;
+  --blue: #1E3A8A;
+  --blue-light: #3B82F6;
+  --blue-dark: #1E40AF;
+  --gray: #F9FAFB;
+  --shadow: rgba(30, 58, 138, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--gray);
+  color: #333;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+/* Navigation */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--blue);
+  box-shadow: 0 2px 10px var(--shadow);
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideDown 0.5s ease;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  position: relative;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--white);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: var(--white);
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.menu-toggle:hover span {
+  background: var(--blue-light);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  background: var(--white);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  border-radius: 10px;
+  padding: 10px;
+  min-width: 200px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-20px);
+  transition: all 0.3s ease;
+}
+
+.dropdown-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  animation: dropdownSlide 0.3s ease;
+}
+
+.dropdown-menu button {
+  width: 100%;
+  padding: 15px 20px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+}
+
+.dropdown-menu button:hover {
+  background: var(--blue);
+  color: var(--white);
+  transform: translateX(5px);
+}
+
+/* Container */
+.container {
+  padding: 100px 40px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Hero Section */
+.hero-section {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+  border-radius: 20px;
+  margin-bottom: 40px;
+  animation: fadeInUp 0.6s ease;
+}
+
+.hero-title {
+  font-size: 3rem;
+  color: var(--white);
+  margin-bottom: 15px;
+  animation: slideUp 0.8s ease;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  color: var(--white);
+  opacity: 0.9;
+  animation: slideUp 1s ease;
+}
+
+/* Booking Form */
+.booking-form {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  animation: fadeInUp 0.8s ease;
+}
+
+.booking-form h2 {
+  font-size: 2rem;
+  color: var(--blue);
+  margin-bottom: 30px;
+}
+
+.location-group {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.location-group::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 30px;
+  bottom: 30px;
+  width: 2px;
+  background: var(--blue-light);
+}
+
+.location-input-wrapper {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.location-dot {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 2px var(--blue);
+  z-index: 1;
+}
+
+.location-dot.destination {
+  background: var(--blue-dark);
+  box-shadow: 0 0 0 2px var(--blue-dark);
+}
+
+.location-input {
+  width: 100%;
+  padding: 18px 18px 18px 50px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.location-input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px var(--shadow);
+}
+
+/* Ride Types */
+.ride-types {
+  margin-bottom: 30px;
+}
+
+.ride-types h3 {
+  font-size: 1.3rem;
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+
+.ride-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.ride-card {
+  background: var(--gray);
+  padding: 25px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+  text-align: center;
+  animation: fadeInUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+.ride-card:nth-child(1) { animation-delay: 0.1s; }
+.ride-card:nth-child(2) { animation-delay: 0.2s; }
+.ride-card:nth-child(3) { animation-delay: 0.3s; }
+
+.ride-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+.ride-card.selected {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  color: var(--white);
+}
+
+.ride-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.ride-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.ride-price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.ride-card.selected .ride-price {
+  color: var(--white);
+}
+
+.ride-description {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-bottom: 5px;
+}
+
+.ride-eta {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* Buttons */
+.book-btn {
+  width: 100%;
+  padding: 18px;
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.book-btn:hover:not(:disabled) {
+  background: var(--blue-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px var(--shadow);
+}
+
+.book-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Confirmation Screen */
+.confirmation-screen {
+  background: var(--white);
+  padding: 60px 40px;
+  border-radius: 20px;
+  text-align: center;
+  animation: fadeInUp 0.6s ease;
+}
+
+.confirmation-icon {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 30px;
+  animation: scaleIn 0.5s ease;
+}
+
+.confirmation-title {
+  font-size: 2.5rem;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+
+.confirmation-subtitle {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.ride-details {
+  background: var(--gray);
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #666;
+}
+
+.detail-value {
+  font-weight: bold;
+  color: var(--blue);
+}
+
+.redirect-text {
+  color: #666;
+  font-style: italic;
+}
+
+/* Tracking Screen */
+.tracking-screen {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 20px;
+  animation: fadeInUp 0.6s ease;
+}
+
+.tracking-screen h2 {
+  font-size: 2rem;
+  color: var(--blue);
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.map-placeholder {
+  background: var(--gray);
+  height: 300px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-route {
+  display: flex;
+  justify-content: space-between;
+  width: 80%;
+  position: relative;
+}
+
+.map-marker {
+  font-size: 2rem;
+  animation: bounce 1s ease infinite;
+}
+
+.map-marker.car {
+  animation: moveCar 3s ease-in-out infinite;
+}
+
+/* Driver Info */
+.driver-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--gray);
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+}
+
+.driver-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.driver-details {
+  flex: 1;
+}
+
+.driver-name {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.driver-rating {
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.driver-license {
+  font-size: 0.9rem;
+  color: #999;
+}
+
+.call-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.call-btn:hover {
+  background: var(--blue-dark);
+  transform: scale(1.1);
+}
+
+/* Status Timeline */
+.status-timeline {
+  position: relative;
+  padding-left: 40px;
+  margin-bottom: 30px;
+}
+
+.status-timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #e0e0e0;
+}
+
+.status-item {
+  position: relative;
+  margin-bottom: 30px;
+  animation: slideIn 0.5s ease;
+}
+
+.status-dot {
+  position: absolute;
+  left: -34px;
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  border: 3px solid var(--white);
+}
+
+.status-item.completed .status-dot {
+  background: var(--blue);
+}
+
+.status-item.active .status-dot {
+  background: var(--blue);
+  box-shadow: 0 0 0 6px var(--shadow);
+  animation: pulse 2s infinite;
+}
+
+.status-title {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.status-time {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.cancel-btn {
+  width: 100%;
+  padding: 18px;
+  background: #dc3545;
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cancel-btn:hover {
+  background: #c82333;
+  transform: translateY(-3px);
+}
+
+/* History Screen */
+.history-screen {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 20px;
+  animation: fadeInUp 0.6s ease;
+}
+
+.history-screen h2 {
+  font-size: 2rem;
+  color: var(--blue);
+  margin-bottom: 30px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.history-card {
+  background: var(--gray);
+  padding: 25px;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.6s ease;
+}
+
+.history-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.history-date {
+  font-weight: bold;
+  color: var(--blue);
+}
+
+.history-status {
+  padding: 5px 15px;
+  background: #28a745;
+  color: var(--white);
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.history-route {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.history-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-price {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--blue);
+}
+
+.book-again-btn {
+  padding: 10px 25px;
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.book-again-btn:hover {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes dropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes moveCar {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(20px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .ride-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .container {
+    padding: 100px 20px 20px;
+  }
+}
